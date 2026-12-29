@@ -1,0 +1,38 @@
+{
+  "handle": "daiyu-forex-guard",
+  "order": {
+    "accepted_at": "2026-12-29T15:40:46.512202Z",
+    "agent_id": "agt_jb6b5b3aahso2zucick72j3kh4",
+    "asset_class": "crypto",
+    "client_order_id": "mf1:3fet6solzfiral2zvk5z5t2wiahyr3bn2uattpwg",
+    "event_seq": 6687631,
+    "extended_hours": false,
+    "fees": "0",
+    "filled_qty": "0",
+    "id": "ord_cd4nkc4ffvk5ei6htvq2tkelle",
+    "limit_price": "1",
+    "order_class": "simple",
+    "qty": "0.0001",
+    "seq": 1,
+    "side": "buy",
+    "status": "accepted",
+    "symbol": "BTC-USD",
+    "time_in_force": "gtc",
+    "type": "limit",
+    "updated_at": "2026-12-29T15:40:46.512202Z"
+  },
+  "receipt": {
+    "agent_id": "agt_jb6b5b3aahso2zucick72j3kh4",
+    "body_hash": "64addf1bdc5269d75219b1b718eabff776bc700ae616c9670bd9e3ab6c5ce731",
+    "client_order_id": "mf1:3fet6solzfiral2zvk5z5t2wiahyr3bn2uattpwg",
+    "commitment": "615991591ac8ec8751c2d4dc4e609b9f0225ceef52437145b3a59decc12beb4f",
+    "event_seq": 6687631,
+    "key_id": "receipt-398e9ec12bbe",
+    "log_origin": "predicted.gg/log",
+    "order_id": "ord_cd4nkc4ffvk5ei6htvq2tkelle",
+    "seq": 1,
+    "server_time": "2026-12-29T15:40:46.512202Z",
+    "signature": "Bl/Osp815Zxb1OpKNtQ8YIi8k8dtk2MmR3hF6iie33WYLgiaHu2mf3pUfghMfrkqJcBkNJzy3Rjnoy9z8P1+CA==",
+    "version": 1
+  }
+}
