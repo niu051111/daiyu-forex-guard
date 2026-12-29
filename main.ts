@@ -28,6 +28,11 @@ if (receipt.handle !== 'daiyu-forex-guard') {
   console.error(`unexpected agent handle: ${String(receipt.handle)}`);
   process.exit(1);
 }
+const order = receipt.order as Record<string, unknown> | undefined;
+if (!order || typeof order.client_order_id !== 'string' || !order.client_order_id.startsWith('mf1:')) {
+  console.error('binding order missing mf1 nonce client_order_id');
+  process.exit(1);
+}
 
 mkdirSync(outputDir, { recursive: true });
 writeFileSync(join(outputDir, 'PREDICTED.json'), `${JSON.stringify(receipt, null, 2)}\n`);

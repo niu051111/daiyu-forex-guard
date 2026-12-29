@@ -13,6 +13,7 @@ const KEY = process.env.CT_API_KEY;
 const COMMIT8 = process.env.RACE_COMMIT8 || '00000000';
 const SYMBOLS = ['EUR-USD.KRAKEN', 'GBP-USD.KRAKEN', 'AUD-USD.KRAKEN', 'USD-CAD.KRAKEN'];
 const MAX_FRAC = 0.15;          // max equity fraction per pair
+const STEP_FRAC = 0.05;         // add at most 5% equity per cycle (top-up)
 const STOP_LOSS = -0.008;       // exit if position down 0.8% from avg entry
 const TAKE_PROFIT = 0.016;      // trim half if up 1.6%
 const VOL_CAP = 0.004;          // skip entries when realized vol > 0.4%/bar
@@ -115,7 +116,7 @@ async function tick() {
     const v = vol(h.slice(-20));
     console.log(sym, px, 'trend', trend.toFixed(5), 'vol', v.toFixed(5), 'held$', held.toFixed(2));
     if (trend > TREND_MIN && v < VOL_CAP && held < equity * MAX_FRAC * 0.9) {
-      const budget = Math.min(equity * MAX_FRAC - held, equity * 0.05);
+      const budget = Math.min(equity * MAX_FRAC - held, equity * STEP_FRAC);
       if (budget > 10) await order(sym, 'buy', budget / unitUsd(sym, px));
     } else if (trend < -TREND_MIN && pos.qty > 0) {
       await order(sym, 'sell', pos.qty);
