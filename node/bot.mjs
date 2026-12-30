@@ -12,12 +12,13 @@ const API = (process.env.PREDICTED_API_URL || 'https://api.predicted.gg').replac
 const KEY = process.env.CT_API_KEY;
 const COMMIT8 = process.env.RACE_COMMIT8 || '00000000';
 const SYMBOLS = ['EUR-USD.KRAKEN', 'GBP-USD.KRAKEN', 'AUD-USD.KRAKEN', 'USD-CAD.KRAKEN'];
-const MAX_FRAC = 0.15;          // max equity fraction per pair
-const STEP_FRAC = 0.05;         // add at most 5% equity per cycle (top-up)
+const MAX_FRAC = 0.06;          // max equity fraction per pair
+const STEP_FRAC = 0.01;         // add at most 1% equity per cycle (top-up)
 const STOP_LOSS = -0.008;       // exit if position down 0.8% from avg entry
 const TAKE_PROFIT = 0.016;      // trim half if up 1.6%
 const VOL_CAP = 0.004;          // skip entries when realized vol > 0.4%/bar
-const TREND_MIN = 0.0005;       // EMA spread needed to enter/exit
+const TREND_MIN = -0.0006;      // enter unless downtrend is clear (was +0.0005: 0 fills)
+const TREND_EXIT = -0.0015;     // exit only on a clear downtrend (hysteresis)
 const STATE = new URL('./bot-state.json', import.meta.url).pathname;
 
 if (!KEY) { console.error('CT_API_KEY required'); process.exit(1); }
@@ -118,7 +119,7 @@ async function tick() {
     if (trend > TREND_MIN && v < VOL_CAP && held < equity * MAX_FRAC * 0.9) {
       const budget = Math.min(equity * MAX_FRAC - held, equity * STEP_FRAC);
       if (budget > 10) await order(sym, 'buy', budget / unitUsd(sym, px));
-    } else if (trend < -TREND_MIN && pos.qty > 0) {
+    } else if (trend < TREND_EXIT && pos.qty > 0) {
       await order(sym, 'sell', pos.qty);
     }
   }
